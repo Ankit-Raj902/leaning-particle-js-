@@ -1,0 +1,134 @@
+particle js effects : 
+    •	linked-dots effect
+
+possible modifications in linked-dots effect 
+👉 Possible Modifications
+👇👇👇👇👇👇👇👇👇👇👇👇👇
+• dots ka color change
+• line ka thickness ya color
+• dots ka size
+• mouse hover par repel / grab effect
+• speed adjustment
+• background overlay effect
+• particle count increase/decrease
+• neon glow effect
+• only around bulb glow
+• custom image as particles
+• shape change (circle → triangle → polygon → star)
+
+	•	glow yellow jugnu
+	•	around bulb only
+	•	slow floating
+	•	no background yellow
+	•	neon lines
+	•	soft dots
+
+
+🔰 THEORY 🔰
+	🌟1.	Who is giving the linked dots effect?
+	•	That’s particles.js (or particle.min.js actually executing the code).
+	•	The particle.json is just configuration — it tells particles.js how many dots, size, color, links, speed, etc.
+
+	🌟2.	Where to change properties?
+	•	All visual/behavior properties are in particle.json.
+    •   Here you can tweak line_linked.distance (distance between linked dots), color, opacity, move.speed, etc.
+Example:
+
+{
+  "particles": {
+    "number": { "value": 80 },
+    "color": { "value": "#ffffff" },
+    "shape": { "type": "circle" },
+    "line_linked": { "enable": true, "distance": 150, "color": "#ffffff", "opacity": 0.4, "width": 1 },
+    "move": { "speed": 3 }
+  }
+}
+
+	🌟3.	Role of particle.min.js
+	•	It is the actual JS library that runs the animation.
+	•	.min.js means it’s minified (compressed), so smaller file size and faster to load.
+	•	You don’t edit min.js; you just call it in HTML and pass your config JSON.
+
+    🌟4.	Creating a new effect
+	•	You don’t need a new .js file for every effect.
+	•	Usually, you just create a new JSON file with different properties and load it via particles.js.load() in your HTML/JS.
+Example:
+
+particlesJS.load('particles-js', 'myNewEffect.json', function() {
+  console.log('New effect loaded');
+});
+
+• Only if you want totally new behaviors not supported by particles.js, you’d have to modify or create a new JS library, but normally JSON configs are enough.
+
+
+
+🔰🌟Which ever effect you want to create you have to create 🌟🔰
+1. html file 
+2. css file
+3. js file
+4. json file (depends on you)
+
+
+1️⃣ HTML file
+	•	This is your structure file.
+	•	It holds the <div> or container where particles will appear.
+	•	Also links your CSS and JS files.
+
+<div id="particles-container"></div>
+<script src="particles.js"></script>
+<script src="app.js"></script>
+
+2️⃣ CSS file
+	•	This is your style file.
+	•	Controls the size, position, background, z-index, etc., of your particle container.
+	•	Can make the effect full screen or inside a small box.
+
+#particles-container {
+  width: 100%;
+  height: 100vh;
+  background-color: black;
+  position: absolute;
+  top: 0;
+  left: 0;
+}
+
+3️⃣ JS file (app.js)
+	•	Your custom code file.
+	•	You write the code that initializes the particle effect, either manually or by loading a JSON.
+	•	You can change speed, size, shape, direction, interactivity, etc.
+
+4️⃣ JSON file
+	•	This is a config file that describes the particle effect.
+	•	Contains values for:
+	•	Number of particles
+	•	Shape (circle, star, image, etc.)
+	•	Color
+	•	Speed
+	•	Direction
+	•	Interactivity (hover, click)
+	•	Loaded inside your app.js.
+
+{
+  "particles": {
+    "number": {"value": 100},
+    "color": {"value": "#fff"},
+    "shape": {"type": "circle"},
+    "move": {"speed": 2, "direction": "bottom"}
+  }
+}
+
+
+1️⃣ Can you do all effects in app.js alone?❤️‍🔥
+	•	Yes, you can.
+	•	You can write all particle configuration directly inside app.js using particlesJS() function.
+
+2️⃣ Why use a JSON file?❤️‍🔥
+
+	•	JSON file is just a configuration file, like a recipe.
+	•	It contains:
+	•	Number of particles
+	•	Shape (circle, star, image…)
+	•	Color, size, opacity
+	•	Movement (speed, direction)
+	•	Interactivity (hover, click effects)
+

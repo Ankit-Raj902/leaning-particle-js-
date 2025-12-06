@@ -1,0 +1,82 @@
+html,body{ 
+  width:100%;
+  height:100%;
+
+  /* 1. Linear Gradient (simple multi-color blend) */
+  /* background: linear-gradient(135deg, #ff004c, #ff9900, #ffee00, #00eaff, #7b00ff); */
+
+
+
+  /* 2. Radial Gradient (center se glow jaisa blend) */
+  /* background: radial-gradient(circle, #ffdd00, #ff0099, #6600ff, #000); */
+
+
+
+  /* 3. Conic Gradient (swirl / vortex blend) */
+  /* background: conic-gradient(#ff0000, #ff8800, #ffee00, #00ff99, #0099ff, #aa00ff, #ff0000); */
+
+
+
+  /* 4. Animated Gradient (smooth moving multi-color) */
+  /* background: linear-gradient(135deg, #ff0088, #ffaa00, #00eaff, #8800ff);
+  background-size: 600% 600%;
+  animation: gradientMove 12s ease infinite; */
+
+
+  /* 5. ✅ CLASSIC UNIVERSE BACKROUND  ✅*/
+  background: 
+      /* Blackhole core */
+      radial-gradient(circle at center, #000 0%, #050505 10%, #0a0a0a 20%, transparent 40%),
+
+       /* Violet swirl layers */
+      radial-gradient(circle at 50% 45%, rgba(68, 0, 98, 0.4) 0%, transparent 60%),
+      radial-gradient(circle at 48% 52%, rgba(120, 0, 180, 0.35) 0%, transparent 70%),
+      radial-gradient(circle at 52% 47%, rgba(90, 0, 140, 0.4) 0%, transparent 65%),
+
+      /* Dark blue nebula clouds */
+      radial-gradient(circle at 20% 80%, rgba(5, 10, 35, 0.4) 0%, transparent 70%),
+      radial-gradient(circle at 75% 25%, rgba(10, 15, 60, 0.45) 0%, transparent 80%),
+
+      /* Grey cosmic fog */
+      radial-gradient(circle at 30% 30%, rgba(40, 40, 40, 0.35) 0%, transparent 70%),
+      radial-gradient(circle at 70% 70%, rgba(25, 25, 25, 0.3) 0%, transparent 70%),
+
+      #000; /* Base infinite darkness */
+
+  background-size: 250% 250%;
+  animation: blackhole 20s ease-in-out infinite;
+
+}
+
+
+
+
+/* key-frames for gradientMove  */
+/* @keyframes gradientMove {
+    0% { background-position: 0% 50%; }
+    50% { background-position: 100% 50%; }
+    100% { background-position: 0% 50%; }
+} */
+
+html{
+  -webkit-tap-highlight-color: rgba(0, 0, 0, 0);
+}
+
+body{
+  font:normal 75% Arial, Helvetica, sans-serif;
+}
+
+canvas{
+  display:block;
+}
+
+/* ---- particles.js container ---- */
+
+#particles-js{
+  width: 100%;
+  height: 100%;
+  background-image: url('');
+  background-size: cover;
+  background-position: 50% 50%;
+  background-repeat: no-repeat;
+}
